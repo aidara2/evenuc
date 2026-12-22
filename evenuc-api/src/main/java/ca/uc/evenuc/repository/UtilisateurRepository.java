@@ -1,0 +1,12 @@
+package ca.uc.evenuc.repository;
+
+import ca.uc.evenuc.entity.Utilisateur;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> {
+
+    Optional<Utilisateur> findByCourriel(String courriel);
+
+    boolean existsByCourriel(String courriel);
+}

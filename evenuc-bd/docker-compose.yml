@@ -1,0 +1,22 @@
+# Lance PostgreSQL dans un conteneur Docker.
+# Commande : docker compose up -d
+# Le mot de passe est lu dans le fichier .env (jamais ecrit ici en dur).
+services:
+  postgres:
+    image: postgres:16
+    container_name: evenuc-bd
+    environment:
+      POSTGRES_DB: ${DB_NAME:-evenuc}
+      POSTGRES_USER: ${DB_USER:-evenuc}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Les scripts de ce dossier sont executes automatiquement
+      # au premier demarrage, dans l'ordre alphabetique.
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./insert.sql:/docker-entrypoint-initdb.d/02-insert.sql
+      - evenuc-data:/var/lib/postgresql/data
+
+volumes:
+  evenuc-data:
