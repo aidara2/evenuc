@@ -1,0 +1,207 @@
+EvenUC - Commandes curl
+
+==================================================
+0. JETONS
+==================================================
+
+0a LEA
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"lea@uc.ca\",\"motDePasse\":\"motdepasse123\"}"
+set LEA=COLLE_ICI
+
+0b TECHNO
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"techno@uc.ca\",\"motDePasse\":\"motdepasse123\"}"
+set TECHNO=COLLE_ICI
+
+0c SPORT
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"sport@uc.ca\",\"motDePasse\":\"motdepasse123\"}"
+set SPORT=COLLE_ICI
+
+==================================================
+7.1 POST /api/auth/inscription
+==================================================
+
+1a 201
+curl -i -X POST http://localhost:8080/api/auth/inscription -H "Content-Type: application/json" -d "{\"nom\":\"Test Rapport\",\"courriel\":\"test@uc.ca\",\"motDePasse\":\"motdepasse123\",\"role\":\"ETUDIANT\"}"
+
+1b 409
+curl -i -X POST http://localhost:8080/api/auth/inscription -H "Content-Type: application/json" -d "{\"nom\":\"Test Rapport\",\"courriel\":\"test@uc.ca\",\"motDePasse\":\"motdepasse123\",\"role\":\"ETUDIANT\"}"
+
+1c 400
+curl -i -X POST http://localhost:8080/api/auth/inscription -H "Content-Type: application/json" -d "{\"nom\":\"X\",\"courriel\":\"pasuncourriel\",\"motDePasse\":\"123\",\"role\":\"ETUDIANT\"}"
+
+==================================================
+7.2 POST /api/auth/connexion
+==================================================
+
+2a 200
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"lea@uc.ca\",\"motDePasse\":\"motdepasse123\"}"
+
+2b 401
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"lea@uc.ca\",\"motDePasse\":\"mauvaismotdepasse\"}"
+
+==================================================
+7.3 GET /api/moi
+==================================================
+
+3a 200
+curl -i http://localhost:8080/api/moi -H "Authorization: Bearer %LEA%"
+
+3b 401
+curl -i http://localhost:8080/api/moi
+
+3c 401
+curl -i http://localhost:8080/api/moi -H "Authorization: Bearer faux.jeton.invalide"
+
+==================================================
+7.4 GET /api/categories
+==================================================
+
+4 200
+curl -i http://localhost:8080/api/categories
+
+==================================================
+7.5 GET /api/evenements
+==================================================
+
+5a 200
+curl -i http://localhost:8080/api/evenements
+
+5b 200
+curl -i "http://localhost:8080/api/evenements?categorie=1"
+
+5c 200
+curl -i "http://localhost:8080/api/evenements?recherche=python"
+
+==================================================
+7.6 GET /api/evenements/{id}
+==================================================
+
+6a 200
+curl -i http://localhost:8080/api/evenements/7
+
+6b 404
+curl -i http://localhost:8080/api/evenements/999
+
+==================================================
+7.7 POST /api/evenements
+==================================================
+
+7a 201 - noter id = NOUVEL_ID
+curl -i -X POST http://localhost:8080/api/evenements -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"titre\":\"Atelier Docker\",\"description\":\"Initiation aux conteneurs\",\"lieu\":\"Labo A-110\",\"dateDebut\":\"2027-02-10T14:00:00\",\"dateFin\":\"2027-02-10T16:00:00\",\"capacite\":25,\"categorieId\":2}"
+
+7b 403
+curl -i -X POST http://localhost:8080/api/evenements -H "Authorization: Bearer %LEA%" -H "Content-Type: application/json" -d "{\"titre\":\"Pirate\",\"description\":\"x\",\"lieu\":\"x\",\"dateDebut\":\"2027-02-10T14:00:00\",\"dateFin\":\"2027-02-10T16:00:00\",\"capacite\":25,\"categorieId\":2}"
+
+7c 400
+curl -i -X POST http://localhost:8080/api/evenements -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"titre\":\"\",\"description\":\"x\",\"lieu\":\"x\",\"dateDebut\":\"2020-01-01T10:00:00\",\"dateFin\":\"2020-01-01T12:00:00\",\"capacite\":0,\"categorieId\":2}"
+
+7d 400
+curl -i -X POST http://localhost:8080/api/evenements -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"titre\":\"Dates inversees\",\"description\":\"x\",\"lieu\":\"x\",\"dateDebut\":\"2027-02-10T16:00:00\",\"dateFin\":\"2027-02-10T14:00:00\",\"capacite\":10,\"categorieId\":2}"
+
+==================================================
+7.8 PUT /api/evenements/{id}
+==================================================
+
+8a 200
+curl -i -X PUT http://localhost:8080/api/evenements/NOUVEL_ID -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"titre\":\"Atelier Docker modifie\",\"description\":\"Initiation aux conteneurs\",\"lieu\":\"Labo A-112\",\"dateDebut\":\"2027-02-10T14:00:00\",\"dateFin\":\"2027-02-10T17:00:00\",\"capacite\":30,\"categorieId\":2}"
+
+8b 403
+curl -i -X PUT http://localhost:8080/api/evenements/NOUVEL_ID -H "Authorization: Bearer %SPORT%" -H "Content-Type: application/json" -d "{\"titre\":\"Atelier Docker modifie\",\"description\":\"Initiation aux conteneurs\",\"lieu\":\"Labo A-112\",\"dateDebut\":\"2027-02-10T14:00:00\",\"dateFin\":\"2027-02-10T17:00:00\",\"capacite\":30,\"categorieId\":2}"
+
+==================================================
+7.9 GET /api/organisateur/evenements
+==================================================
+
+9 200
+curl -i http://localhost:8080/api/organisateur/evenements -H "Authorization: Bearer %TECHNO%"
+
+==================================================
+7.10 POST /api/evenements/{id}/inscriptions
+==================================================
+
+10a 201 - noter id = ID_INSCRIPTION
+curl -i -X POST http://localhost:8080/api/evenements/3/inscriptions -H "Authorization: Bearer %LEA%"
+
+10b 409
+curl -i -X POST http://localhost:8080/api/evenements/3/inscriptions -H "Authorization: Bearer %LEA%"
+
+10c 400
+curl -i -X POST http://localhost:8080/api/evenements/6/inscriptions -H "Authorization: Bearer %LEA%"
+
+jeton TEST
+curl -i -X POST http://localhost:8080/api/auth/connexion -H "Content-Type: application/json" -d "{\"courriel\":\"test@uc.ca\",\"motDePasse\":\"motdepasse123\"}"
+set TEST=COLLE_ICI
+
+10d 400
+curl -i -X POST http://localhost:8080/api/evenements/1/inscriptions -H "Authorization: Bearer %TEST%"
+
+==================================================
+7.11 GET /api/moi/inscriptions
+==================================================
+
+11 200
+curl -i http://localhost:8080/api/moi/inscriptions -H "Authorization: Bearer %LEA%"
+
+==================================================
+7.12 GET /api/evenements/{id}/inscriptions
+==================================================
+
+12a 200
+curl -i http://localhost:8080/api/evenements/7/inscriptions -H "Authorization: Bearer %TECHNO%"
+
+12b 403
+curl -i http://localhost:8080/api/evenements/7/inscriptions -H "Authorization: Bearer %SPORT%"
+
+==================================================
+7.13 PATCH /api/inscriptions/{id}/statut
+==================================================
+
+13a 200
+curl -i -X PATCH http://localhost:8080/api/inscriptions/ID_INSCRIPTION/statut -H "Authorization: Bearer %SPORT%" -H "Content-Type: application/json" -d "{\"statut\":\"CONFIRMEE\"}"
+
+13b 409
+curl -i -X PATCH http://localhost:8080/api/inscriptions/5/statut -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"statut\":\"CONFIRMEE\"}"
+
+13c 400
+curl -i -X PATCH http://localhost:8080/api/inscriptions/1/statut -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"statut\":\"CONFIRMEE\"}"
+
+13d 403
+curl -i -X PATCH http://localhost:8080/api/inscriptions/5/statut -H "Authorization: Bearer %SPORT%" -H "Content-Type: application/json" -d "{\"statut\":\"REFUSEE\"}"
+
+13e 400
+curl -i -X PATCH http://localhost:8080/api/inscriptions/5/statut -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"statut\":\"BIDON\"}"
+
+13f 404
+curl -i -X PATCH http://localhost:8080/api/inscriptions/999/statut -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"statut\":\"CONFIRMEE\"}"
+
+13g 200
+curl -i -X PATCH http://localhost:8080/api/inscriptions/ID_INSCRIPTION/statut -H "Authorization: Bearer %SPORT%" -H "Content-Type: application/json" -d "{\"statut\":\"PRESENT\"}"
+
+13h 200
+curl -i -X PATCH http://localhost:8080/api/inscriptions/5/statut -H "Authorization: Bearer %LEA%" -H "Content-Type: application/json" -d "{\"statut\":\"ANNULEE\"}"
+
+==================================================
+7.14 PATCH /api/evenements/{id}/annuler
+==================================================
+
+14 201
+curl -i -X POST http://localhost:8080/api/evenements/NOUVEL_ID/inscriptions -H "Authorization: Bearer %LEA%"
+
+14a 200
+curl -i -X PATCH http://localhost:8080/api/evenements/NOUVEL_ID/annuler -H "Authorization: Bearer %TECHNO%"
+
+14b 400
+curl -i -X PATCH http://localhost:8080/api/evenements/NOUVEL_ID/annuler -H "Authorization: Bearer %TECHNO%"
+
+==================================================
+7.15 DELETE /api/evenements/{id}
+==================================================
+
+15a 409
+curl -i -X DELETE http://localhost:8080/api/evenements/7 -H "Authorization: Bearer %TECHNO%"
+
+15 201 - noter id = ID_A_SUPPRIMER
+curl -i -X POST http://localhost:8080/api/evenements -H "Authorization: Bearer %TECHNO%" -H "Content-Type: application/json" -d "{\"titre\":\"A supprimer\",\"description\":\"x\",\"lieu\":\"x\",\"dateDebut\":\"2027-03-01T10:00:00\",\"dateFin\":\"2027-03-01T11:00:00\",\"capacite\":5,\"categorieId\":4}"
+
+15b 204
+curl -i -X DELETE http://localhost:8080/api/evenements/ID_A_SUPPRIMER -H "Authorization: Bearer %TECHNO%"

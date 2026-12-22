@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ÉvénUC</string>
+
+    <!-- Navigation -->
+    <string name="nav_evenements">Événements</string>
+    <string name="nav_connexion">Connexion</string>
+    <string name="nav_mes_inscriptions">Mes inscriptions</string>
+    <string name="nav_profil">Profil</string>
+    <string name="nav_mes_evenements">Mes événements</string>
+    <string name="nav_creer">Créer</string>
+
+    <!-- Connexion / inscription -->
+    <string name="titre_connexion">Connexion</string>
+    <string name="titre_inscription">Créer un compte</string>
+    <string name="champ_nom">Nom complet</string>
+    <string name="champ_courriel">Courriel</string>
+    <string name="champ_mot_de_passe">Mot de passe (8 caractères min.)</string>
+    <string name="btn_connexion">Se connecter</string>
+    <string name="btn_creer_compte">Créer un compte</string>
+    <string name="btn_inscription">S\'inscrire</string>
+    <string name="role_etudiant">Étudiant</string>
+    <string name="role_organisateur">Organisateur</string>
+    <string name="choisir_role">Je suis :</string>
+
+    <!-- Validation -->
+    <string name="erreur_champ_vide">Ce champ est obligatoire</string>
+    <string name="erreur_courriel">Courriel invalide</string>
+    <string name="erreur_mot_de_passe">Au moins 8 caractères</string>
+    <string name="erreur_capacite">La capacité doit être plus grande que 0</string>
+    <string name="erreur_dates">Choisissez les dates de début et de fin</string>
+    <string name="erreur_ordre_dates">La fin doit être après le début</string>
+    <string name="erreur_date_passee">Le début doit être dans le futur</string>
+
+    <!-- Erreurs reseau / serveur -->
+    <string name="erreur_reseau">Impossible de joindre le serveur</string>
+    <string name="erreur_serveur">Erreur du serveur (code %1$d)</string>
+    <string name="session_expiree">Votre session a expiré. Reconnectez-vous.</string>
+
+    <!-- Liste des evenements -->
+    <string name="toutes_categories">Toutes les catégories</string>
+    <string name="recherche_indice">Rechercher un mot-clé</string>
+    <string name="btn_rechercher">OK</string>
+    <string name="liste_vide">Aucun élément à afficher</string>
+    <string name="places_restantes">%1$d places</string>
+    <string name="complet">COMPLET</string>
+    <string name="confirmes_sur_capacite">%1$d / %2$d confirmés</string>
+
+    <!-- Detail -->
+    <string name="btn_m_inscrire">M\'inscrire</string>
+    <string name="demande_envoyee">Demande d\'inscription envoyée !</string>
+    <string name="detail_dates">Du %1$s au %2$s</string>
+    <string name="detail_lieu">Lieu : %1$s</string>
+    <string name="detail_categorie">Catégorie : %1$s</string>
+    <string name="detail_organisateur">Organisé par : %1$s</string>
+    <string name="detail_places">%1$d places restantes sur %2$d</string>
+
+    <!-- Mes inscriptions / gestion -->
+    <string name="btn_annuler">Annuler</string>
+    <string name="btn_confirmer">Confirmer</string>
+    <string name="btn_refuser">Refuser</string>
+    <string name="btn_present">Présent</string>
+    <string name="btn_absent">Absent</string>
+    <string name="confirmer_annulation_inscription">Annuler votre inscription à cet événement ?</string>
+    <string name="oui">Oui</string>
+    <string name="non">Non</string>
+    <string name="statut_modifie">Statut mis à jour</string>
+    <string name="titre_gestion">Gestion des inscrits</string>
+    <string name="remplissage">%1$d / %2$d</string>
+    <string name="btn_modifier_evenement">Modifier l\'événement</string>
+
+    <!-- Formulaire evenement -->
+    <string name="titre_creer">Créer un événement</string>
+    <string name="titre_modifier">Modifier l\'événement</string>
+    <string name="champ_titre">Titre</string>
+    <string name="champ_description">Description</string>
+    <string name="champ_lieu">Lieu (ex. Salle B-204)</string>
+    <string name="champ_capacite">Capacité</string>
+    <string name="champ_categorie">Catégorie</string>
+    <string name="btn_date_debut">Choisir le début</string>
+    <string name="btn_date_fin">Choisir la fin</string>
+    <string name="debut_choisi">Début : %1$s</string>
+    <string name="fin_choisie">Fin : %1$s</string>
+    <string name="btn_enregistrer">Enregistrer</string>
+    <string name="btn_annuler_evenement">Annuler l\'événement</string>
+    <string name="confirmer_annulation_evenement">Annuler cet événement ? Toutes les inscriptions seront annulées.</string>
+    <string name="evenement_enregistre">Événement enregistré</string>
+    <string name="evenement_annule">Événement annulé</string>
+
+    <!-- Profil -->
+    <string name="profil_nom">Nom : %1$s</string>
+    <string name="profil_courriel">Courriel : %1$s</string>
+    <string name="profil_role">Rôle : %1$s</string>
+    <string name="btn_deconnexion">Se déconnecter</string>
+</resources>
